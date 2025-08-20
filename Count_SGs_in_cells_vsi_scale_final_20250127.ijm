@@ -13,6 +13,14 @@ for(i=0;i<X;i++)
         ourname = getTitle();
         dotIndex = indexOf(ourname, ".");
         title = substring(ourname, 0, dotIndex);
+        
+        if (indexOf(ourname, "488") != -1) {
+            suffix = "_488";
+        } else if (indexOf(ourname, "560") != -1) {
+            suffix = "_560";
+        } else {
+            suffix = "";
+        }
 		
 		if(roiManager("count")>0)
 		{
@@ -61,7 +69,7 @@ for(i=0;i<X;i++)
 			}
 		wait(500);
 		selectWindow("Results");
-		saveAs("txt",savefolder+title+"_spotspercell");
+		saveAs("txt",savefolder+title+suffix+"_spotspercell");
 		selectWindow("Original");
 		getDimensions(width, height, channels, slices, frames);
         pixelSize = getWidth();
@@ -75,7 +83,7 @@ for(i=0;i<X;i++)
         //}
 		run("Scale Bar...", "width=10 height=6 thickness=4 font=14 color=White background=None location=[Lower Right] horizontal bold hide label");
 		run("RGB Color");
-		saveAs("png", savefolder+title+"_maxproj");
+		saveAs("png", savefolder+title+suffix+"_maxproj");
 		close("Results"); 
         roiManager("Reset");
 		run("Close All");
