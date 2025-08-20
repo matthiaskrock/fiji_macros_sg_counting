@@ -104,8 +104,8 @@ for(i=0;i<X;i++)
 		run("Set Measurements...", "area mean modal min shape redirect=Result decimal=3");
 		
 		selectImage(spots);
-		//to identify spots and not random single pixels, size 0.1 does not change much specially in YES, try 1
-		run("Analyze Particles...", " size=1-Infinity show=[Nothing] display exclude add");
+		//to identify spots and not random single pixels, size 0.1 does not change much specially in YES, try 3, 1 does not change much
+		run("Analyze Particles...", " size=5-Infinity show=[Nothing] display exclude add");
 		
 		selectWindow("Results");
 		saveAs("txt",savefolder+title+suffix+"_spotspercell");
